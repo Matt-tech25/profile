@@ -1,0 +1,276 @@
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f8fafc;
+    }
+
+    body {
+      display: flex;
+      background-color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* 3D Background Canvas Container */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none; /* Allows interaction with page content */
+    }
+
+    /* Left Sidebar / Taskbar Bar */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2rem;
+    }
+
+    .profile-container {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .profile-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      margin-bottom: 0.8rem;
+    }
+
+    .profile-name {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .profile-title {
+      color: #38bdf8;
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      width: 100%;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 1rem 2rem;
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.1);
+      border-left-color: #38bdf8;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 260px;
+      flex: 1;
+      padding: 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 4rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Card Panels with Glassmorphism Effect */
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      margin-bottom: 2rem;
+    }
+
+    h1, h2 {
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    /* Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.2rem;
+    }
+
+    .card-body h3 {
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      gap: 1rem;
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    button {
+      padding: 0.8rem;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    /* Responsive Mobile Navigation */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1.5rem 0;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+      .nav-links {
+        display: flex;
+        justify-content: center;
+      }
+      .nav-links li a {
+        padding: 0.5rem 1rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-links li a:hover,
+      .nav-links li a.active {
+        border-left-color: transparent;
+        border-bottom-color: #38bdf8;
+      }
+      section {
+        min-height: auto;
+      }
+    }
+        .floating-chat-btn {
+        position: fixed;
+        bottom: 20px;       
+        right: 20px;     
+        width: 60px;
+        height: 60px;
+        background-color: #1880f2;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        text-decoration: none;
+        z-index: 9999;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .floating-chat-btn i {
+            font-size: 32px;
+        }
+        .floating-chat-btn:hover {
+            background-color: #166fe5;
+            transform: scale(1.05);
+        }
+
+        .floating-chat-btn:active {
+            transform: scale(0.95);
+        }
